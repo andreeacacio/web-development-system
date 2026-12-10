@@ -515,3 +515,6 @@ body.loaded .letterbox span { height: 0; }
   .beam { width: 110vw; }
   .smoke { filter: blur(30px); }
 }
+
+/* Link para a área do cliente, destacado no menu */
+.nav-client { color: var(--brand-b) !important; font-weight: 700; }
