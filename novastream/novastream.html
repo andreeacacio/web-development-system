@@ -143,6 +143,7 @@ main { display: block; }
     radial-gradient(circle at 75% 70%, rgba(34, 211, 238, 0.35), transparent 50%),
     #0b0e24;
   display: grid; place-items: center;
+  position: relative;
 }
 .play-ring {
   width: 92px; height: 92px; border-radius: 50%; position: relative;
@@ -211,7 +212,7 @@ main { display: block; }
   border: 1px solid var(--border); box-shadow: var(--shadow);
   transition: transform 0.4s var(--ease);
 }
-.poster:hover { transform: translateY(-10px) scale(1.03); }
+.poster:hover { translate: 0 -10px; }
 .poster span { text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
 .p1 { background: linear-gradient(160deg, #7c5cff, #1e1b4b); }
 .p2 { background: linear-gradient(160deg, #22d3ee, #0c4a6e); }
@@ -285,6 +286,94 @@ main { display: block; }
 .reveal.reveal-delay-2 { transition-delay: 0.2s; }
 .reveal.reveal-delay-3 { transition-delay: 0.3s; }
 
+/* ---------- Cinema ---------- */
+.grain {
+  position: fixed; inset: -50%; z-index: 1; pointer-events: none; opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.8s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, 3%); }
+  80% { transform: translate(3%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Letterbox: barras de cinema que se abrem na entrada */
+.letterbox { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
+.letterbox span { position: absolute; left: 0; right: 0; height: 14vh; background: #000; transition: height 1.6s var(--ease) 0.25s; }
+.letterbox span:first-child { top: 0; }
+.letterbox span:last-child { bottom: 0; }
+body.loaded .letterbox span { height: 0; }
+
+/* Luz que segue o cursor */
+.spotlight {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), rgba(124, 92, 255, 0.16), transparent 60%);
+}
+
+/* Barra de progresso do scroll (estilo timeline de player) */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 70;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--brand-a), var(--brand-b), var(--accent));
+}
+
+/* Título: palavras entram uma a uma, com 3D e blur */
+.hero h1 { perspective: 900px; }
+.w { display: inline-block; opacity: 0; transform: translateY(60%) rotateX(-50deg); filter: blur(10px); animation: wordIn 0.9s var(--ease) forwards; animation-delay: calc(var(--i) * 0.14s + 0.5s); }
+@keyframes wordIn { to { opacity: 1; transform: none; filter: none; } }
+
+/* Tela do hero: timecode e barra de scrub */
+.timecode {
+  position: absolute; right: 18px; bottom: 34px; font-family: ui-monospace, monospace;
+  font-size: 0.85rem; color: #fff; opacity: 0.85; letter-spacing: 0.08em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.scrub { position: absolute; left: 18px; right: 18px; bottom: 18px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+.scrub i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand-a), var(--brand-b)); animation: scrub 60s linear infinite; }
+@keyframes scrub { to { width: 100%; } }
+
+/* Pôsteres: inclinação 3D e brilho que passa */
+.poster {
+  position: relative; overflow: hidden; transform-style: preserve-3d;
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s var(--ease), translate 0.4s var(--ease), box-shadow 0.4s;
+}
+.poster::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform 0.9s var(--ease);
+}
+.poster:hover::after { transform: translateX(120%); }
+.poster:hover { box-shadow: 0 30px 70px rgba(124, 92, 255, 0.35); }
+
+/* Marquee: tiras de filme com furos de carretel, em direções opostas */
+.marquee { margin: 80px -4% 0; transform: rotate(-2deg); display: grid; gap: 0; }
+.film-row {
+  position: relative; overflow: hidden; background: #05060d; padding: 18px 0;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.film-row + .film-row { background: #0b0d1c; }
+.film-row::before, .film-row::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 8px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0 14px, transparent 14px 30px);
+}
+.film-row::before { top: 4px; }
+.film-row::after { bottom: 4px; }
+.film-track { display: flex; align-items: center; gap: 22px; width: max-content; padding: 0 22px; animation: marq 32s linear infinite; font-family: "Sora", sans-serif; font-weight: 800; font-size: clamp(1.2rem, 2.4vw, 1.8rem); white-space: nowrap; }
+.film-row.rev .film-track { animation-direction: reverse; }
+.film-track span { color: var(--text); }
+.film-track span:nth-child(3n+1) { background: linear-gradient(90deg, var(--brand-a), var(--brand-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.film-track i { font-style: normal; color: var(--accent); }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+/* Entrada das seções: sobe com leve blur, como uma cena que entra */
+.reveal { filter: blur(6px); }
+.reveal.is-visible { filter: none; }
+
 /* ---------- Responsivo ---------- */
 @media (max-width: 860px) {
   .menu-toggle { display: flex; }
@@ -307,6 +396,9 @@ main { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
+  .letterbox span { height: 0 !important; }
+  .w { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .film-track { animation: none; }
 }
 
 </style>
@@ -315,6 +407,10 @@ main { display: block; }
 
   <!-- Fundo animado -->
   <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="letterbox" aria-hidden="true"><span></span><span></span></div>
+  <div class="progress-bar" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <a class="logo" href="#hero" aria-label="NovaStream — início">Nova<span>Stream</span></a>
@@ -335,9 +431,12 @@ main { display: block; }
     <!-- HERO -->
     <section id="hero" class="hero">
       <span class="eyebrow reveal">Entretenimento do seu jeito</span>
-      <h1 class="reveal">
-        TV, filmes e séries<br />
-        <span class="gradient-text">sem antena. Sem complicação.</span>
+      <h1>
+        <span class="w" style="--i:0">TV,</span>
+        <span class="w" style="--i:1">filmes</span>
+        <span class="w" style="--i:2">e</span>
+        <span class="w" style="--i:3">séries</span><br />
+        <span class="gradient-text w" style="--i:4">sem antena. Sem complicação.</span>
       </h1>
       <p class="lead reveal">
         Seu próximo filme, sua série favorita e o entretenimento da família.
@@ -358,6 +457,8 @@ main { display: block; }
           <div class="screen-bar"><span></span><span></span><span></span></div>
           <div class="screen-body">
             <div class="play-ring"><span></span></div>
+            <div class="timecode">00:00:00</div>
+            <div class="scrub"><i></i></div>
           </div>
         </div>
         <div class="float-card fc-1">
@@ -370,6 +471,22 @@ main { display: block; }
         </div>
       </div>
     </section>
+
+    <!-- MARQUEE DE TIRAS DE FILME -->
+    <div class="marquee" aria-hidden="true">
+      <div class="film-row">
+        <div class="film-track">
+          <span>Filmes</span><i>✦</i><span>Séries</span><i>✦</i><span>Canais ao vivo</span><i>✦</i><span>4K · HDR</span><i>✦</i><span>Dolby</span><i>✦</i><span>Dublado</span><i>✦</i><span>Legendado</span><i>✦</i>
+          <span>Filmes</span><i>✦</i><span>Séries</span><i>✦</i><span>Canais ao vivo</span><i>✦</i><span>4K · HDR</span><i>✦</i><span>Dolby</span><i>✦</i><span>Dublado</span><i>✦</i><span>Legendado</span><i>✦</i>
+        </div>
+      </div>
+      <div class="film-row rev">
+        <div class="film-track">
+          <span>Lançamentos</span><i>✦</i><span>Família</span><i>✦</i><span>Infantil</span><i>✦</i><span>Ação</span><i>✦</i><span>Comédia</span><i>✦</i><span>Drama</span><i>✦</i><span>Suspense</span><i>✦</i>
+          <span>Lançamentos</span><i>✦</i><span>Família</span><i>✦</i><span>Infantil</span><i>✦</i><span>Ação</span><i>✦</i><span>Comédia</span><i>✦</i><span>Drama</span><i>✦</i><span>Suspense</span><i>✦</i>
+        </div>
+      </div>
+    </div>
 
     <!-- BENEFÍCIOS -->
     <section id="beneficios" class="section">
@@ -591,6 +708,50 @@ main { display: block; }
       carousel.scrollBy({ left: dir * (carousel.clientWidth * 0.8), behavior: 'smooth' });
     })
   );
+
+  // Abre o letterbox e libera as animações de entrada
+  requestAnimationFrame(() => setTimeout(() => document.body.classList.add('loaded'), 150));
+
+  // Luz que segue o cursor
+  document.addEventListener('pointermove', (e) => {
+    const root = document.documentElement.style;
+    root.setProperty('--mx', e.clientX + 'px');
+    root.setProperty('--my', e.clientY + 'px');
+  }, { passive: true });
+
+  // Progresso do scroll
+  const bar = document.querySelector('.progress-bar');
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Timecode da tela do hero
+  const tc = document.querySelector('.timecode');
+  if (tc) {
+    let t = 0;
+    setInterval(() => {
+      t = (t + 1) % 60;
+      tc.textContent = '00:00:' + String(t).padStart(2, '0');
+    }, 1000);
+  }
+
+  // Pôsteres com inclinação 3D que acompanha o mouse
+  document.querySelectorAll('.poster').forEach((p) => {
+    p.addEventListener('pointermove', (e) => {
+      const r = p.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      p.style.setProperty('--ry', `${x * 16}deg`);
+      p.style.setProperty('--rx', `${-y * 16}deg`);
+    });
+    p.addEventListener('pointerleave', () => {
+      p.style.setProperty('--rx', '0deg');
+      p.style.setProperty('--ry', '0deg');
+    });
+  });
 
   // Fecha outros FAQs ao abrir um
   const faqs = document.querySelectorAll('.faq details');

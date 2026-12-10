@@ -18,6 +18,10 @@
 
   <!-- Fundo animado -->
   <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="letterbox" aria-hidden="true"><span></span><span></span></div>
+  <div class="progress-bar" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <a class="logo" href="#hero" aria-label="NovaStream — início">Nova<span>Stream</span></a>
@@ -38,9 +42,12 @@
     <!-- HERO -->
     <section id="hero" class="hero">
       <span class="eyebrow reveal">Entretenimento do seu jeito</span>
-      <h1 class="reveal">
-        TV, filmes e séries<br />
-        <span class="gradient-text">sem antena. Sem complicação.</span>
+      <h1>
+        <span class="w" style="--i:0">TV,</span>
+        <span class="w" style="--i:1">filmes</span>
+        <span class="w" style="--i:2">e</span>
+        <span class="w" style="--i:3">séries</span><br />
+        <span class="gradient-text w" style="--i:4">sem antena. Sem complicação.</span>
       </h1>
       <p class="lead reveal">
         Seu próximo filme, sua série favorita e o entretenimento da família.
@@ -61,6 +68,8 @@
           <div class="screen-bar"><span></span><span></span><span></span></div>
           <div class="screen-body">
             <div class="play-ring"><span></span></div>
+            <div class="timecode">00:00:00</div>
+            <div class="scrub"><i></i></div>
           </div>
         </div>
         <div class="float-card fc-1">
@@ -73,6 +82,22 @@
         </div>
       </div>
     </section>
+
+    <!-- MARQUEE DE TIRAS DE FILME -->
+    <div class="marquee" aria-hidden="true">
+      <div class="film-row">
+        <div class="film-track">
+          <span>Filmes</span><i>✦</i><span>Séries</span><i>✦</i><span>Canais ao vivo</span><i>✦</i><span>4K · HDR</span><i>✦</i><span>Dolby</span><i>✦</i><span>Dublado</span><i>✦</i><span>Legendado</span><i>✦</i>
+          <span>Filmes</span><i>✦</i><span>Séries</span><i>✦</i><span>Canais ao vivo</span><i>✦</i><span>4K · HDR</span><i>✦</i><span>Dolby</span><i>✦</i><span>Dublado</span><i>✦</i><span>Legendado</span><i>✦</i>
+        </div>
+      </div>
+      <div class="film-row rev">
+        <div class="film-track">
+          <span>Lançamentos</span><i>✦</i><span>Família</span><i>✦</i><span>Infantil</span><i>✦</i><span>Ação</span><i>✦</i><span>Comédia</span><i>✦</i><span>Drama</span><i>✦</i><span>Suspense</span><i>✦</i>
+          <span>Lançamentos</span><i>✦</i><span>Família</span><i>✦</i><span>Infantil</span><i>✦</i><span>Ação</span><i>✦</i><span>Comédia</span><i>✦</i><span>Drama</span><i>✦</i><span>Suspense</span><i>✦</i>
+        </div>
+      </div>
+    </div>
 
     <!-- BENEFÍCIOS -->
     <section id="beneficios" class="section">

@@ -47,6 +47,50 @@
     })
   );
 
+  // Abre o letterbox e libera as animações de entrada
+  requestAnimationFrame(() => setTimeout(() => document.body.classList.add('loaded'), 150));
+
+  // Luz que segue o cursor
+  document.addEventListener('pointermove', (e) => {
+    const root = document.documentElement.style;
+    root.setProperty('--mx', e.clientX + 'px');
+    root.setProperty('--my', e.clientY + 'px');
+  }, { passive: true });
+
+  // Progresso do scroll
+  const bar = document.querySelector('.progress-bar');
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Timecode da tela do hero
+  const tc = document.querySelector('.timecode');
+  if (tc) {
+    let t = 0;
+    setInterval(() => {
+      t = (t + 1) % 60;
+      tc.textContent = '00:00:' + String(t).padStart(2, '0');
+    }, 1000);
+  }
+
+  // Pôsteres com inclinação 3D que acompanha o mouse
+  document.querySelectorAll('.poster').forEach((p) => {
+    p.addEventListener('pointermove', (e) => {
+      const r = p.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      p.style.setProperty('--ry', `${x * 16}deg`);
+      p.style.setProperty('--rx', `${-y * 16}deg`);
+    });
+    p.addEventListener('pointerleave', () => {
+      p.style.setProperty('--rx', '0deg');
+      p.style.setProperty('--ry', '0deg');
+    });
+  });
+
   // Fecha outros FAQs ao abrir um
   const faqs = document.querySelectorAll('.faq details');
   faqs.forEach((d) =>
