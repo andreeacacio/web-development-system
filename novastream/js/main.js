@@ -40,6 +40,11 @@
 
   // Carrossel
   const carousel = document.querySelector('.carousel');
+  const step = () => carousel.clientWidth * 0.8;
+  carousel.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); carousel.scrollBy({ left: step(), behavior: 'smooth' }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); carousel.scrollBy({ left: -step(), behavior: 'smooth' }); }
+  });
   document.querySelectorAll('.carousel-controls [data-dir]').forEach((btn) =>
     btn.addEventListener('click', () => {
       const dir = Number(btn.dataset.dir);
@@ -66,16 +71,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Timecode da tela do hero
-  const tc = document.querySelector('.timecode');
-  if (tc) {
-    let t = 0;
-    setInterval(() => {
-      t = (t + 1) % 60;
-      tc.textContent = '00:00:' + String(t).padStart(2, '0');
-    }, 1000);
-  }
-
   // Pôsteres com inclinação 3D que acompanha o mouse
   document.querySelectorAll('.poster').forEach((p) => {
     p.addEventListener('pointermove', (e) => {
@@ -90,6 +85,14 @@
       p.style.setProperty('--ry', '0deg');
     });
   });
+
+  // Rastreamento de cliques (envia para dataLayer do Google Tag Manager, se estiver instalado)
+  document.querySelectorAll('[data-track]').forEach((el) =>
+    el.addEventListener('click', () => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'cta_click', cta: el.dataset.track });
+    })
+  );
 
   // Fecha outros FAQs ao abrir um
   const faqs = document.querySelectorAll('.faq details');
