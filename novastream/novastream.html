@@ -493,6 +493,47 @@ body.loaded .letterbox span { height: 0; }
 
 .logo-text { white-space: nowrap; }
 
+/* ---------- Atmosfera de sala de cinema no hero ---------- */
+.hero > *:not(.cinema-bg) { position: relative; z-index: 1; }
+.hero-visual { z-index: 1; }
+.cinema-bg {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+}
+.cinema-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 35%, transparent 35%, var(--bg) 95%);
+}
+.beam {
+  position: absolute; top: -10%; left: 50%; width: 70vw; height: 120%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.22), rgba(34, 211, 238, 0.04) 60%, transparent 85%);
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  filter: blur(14px);
+  animation: sway 9s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { transform: translateX(-53%) skewX(-4deg); }
+  to   { transform: translateX(-47%) skewX(4deg); }
+}
+.smoke {
+  position: absolute; width: 72vw; height: 55vh; border-radius: 50%; filter: blur(44px);
+  background: radial-gradient(closest-side, rgba(124, 92, 255, 0.28), transparent);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.smoke.s1 { left: -18%; bottom: -12%; }
+.smoke.s2 {
+  right: -22%; top: 6%; animation-duration: 28s; animation-delay: -8s;
+  background: radial-gradient(closest-side, rgba(255, 77, 141, 0.2), transparent);
+}
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(8vw, -6vh) scale(1.15); }
+}
+@media (max-width: 860px) {
+  .beam { width: 110vw; }
+  .smoke { filter: blur(30px); }
+}
+
 </style>
 </head>
 <body>
@@ -535,6 +576,12 @@ body.loaded .letterbox span { height: 0; }
   <main>
     <!-- HERO -->
     <section id="hero" class="hero">
+      <!-- Atmosfera de sala de cinema (CSS puro, sem vídeo nem imagem gerada) -->
+      <div class="cinema-bg" aria-hidden="true">
+        <div class="beam"></div>
+        <div class="smoke s1"></div>
+        <div class="smoke s2"></div>
+      </div>
       <span class="eyebrow reveal">Entretenimento do seu jeito</span>
       <h1>
         <span class="w" style="--i:0">TV,</span>
