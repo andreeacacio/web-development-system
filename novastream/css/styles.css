@@ -204,9 +204,9 @@ main { display: block; }
 .p2 { background-image: url("../img/series.webp"); }
 .p3 { background-image: url("../img/canais.webp"); }
 .p4 { background-image: url("../img/infantil.webp"); }
-.p5 { background: linear-gradient(160deg, #34d399, #064e3b); }
-.p6 { background: linear-gradient(160deg, #a78bfa, #312e81); }
-.p7 { background: linear-gradient(160deg, #fb923c, #7c2d12); }
+.p5 { background-image: url("../img/lancamentos.webp"); }
+.p6 { background-image: url("../img/dublado.webp"); }
+.p7 { background-image: url("../img/legendados.webp"); }
 .fine { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
 
 /* ---------- Planos ---------- */
