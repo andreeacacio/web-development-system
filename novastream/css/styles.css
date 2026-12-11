@@ -201,18 +201,7 @@ main { display: block; }
 .poster:hover { translate: 0 -10px; }
 .poster span { text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
 .p1 { background-image: url("../img/filmes.webp"); }
-.poster-series {
-  background:
-    radial-gradient(circle at 50% 30%, rgba(34, 211, 238, 0.35), transparent 60%),
-    linear-gradient(160deg, #0c4a6e, #0b1020);
-  align-items: flex-end;
-}
-.poster-series::before {
-  content: ""; position: absolute; left: 50%; top: 34%; width: 44%; aspect-ratio: 4 / 3; transform: translate(-50%, -50%);
-  border: 6px solid rgba(255,255,255,0.85); border-radius: 18px; box-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
-}
-.poster-series::after { display: none; }
-.poster-series:hover::after { display: none; }
+
 .p3 { background-image: url("../img/canais.webp"); }
 .p4 { background-image: url("../img/infantil.webp"); }
 .p5 { background-image: url("../img/lancamentos.webp"); }
@@ -381,11 +370,11 @@ body.loaded .letterbox span { height: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; }
-  .letterbox span { height: 0 !important; }
-  .w { opacity: 1 !important; transform: none !important; filter: none !important; }
-  .film-track { animation: none; }
+  html:not(.force-motion) *, html:not(.force-motion) *::before, html:not(.force-motion) *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  html:not(.force-motion) .js .reveal { opacity: 1; transform: none; }
+  html:not(.force-motion) .letterbox span { height: 0 !important; }
+  html:not(.force-motion) .js .w { opacity: 1 !important; transform: none !important; filter: none !important; }
+  html:not(.force-motion) .film-track { animation: none; }
 }
 
 /* ---------- Novas seções (revisão de design) ---------- */
@@ -532,17 +521,23 @@ body.loaded .letterbox span { height: 0; }
 .nav-client { color: var(--brand-b) !important; font-weight: 700; }
 
 /* Cards com foto: a arte já traz o nome da categoria, então o texto fica só para leitores de tela */
+.p2 { background-image: url("../img/series.webp"); }
 .poster.has-photo { background-size: cover; background-position: center; }
 .poster.has-photo span {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-.poster-series span {
-  font-family: "Sora", sans-serif; font-weight: 800; font-style: italic;
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem); color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.6);
-  padding-bottom: 12px;
-}
+
 
 /* Vídeo de fundo do hero: 16:9 no desktop e 9:16 no celular (escolhido pelo <source>) */
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
 @media (max-width: 860px) { .hero-video { opacity: 0.42; } }
+
+/* Botão para ativar as animações quando o sistema pede redução de movimento */
+.motion-toggle {
+  position: fixed; right: 18px; bottom: 18px; z-index: 90;
+  padding: 11px 18px; border-radius: 999px; font: 700 0.9rem "DM Sans", sans-serif; color: var(--text);
+  background: rgba(13, 16, 36, 0.85); border: 1px solid rgba(34, 211, 238, 0.5); backdrop-filter: blur(8px);
+  cursor: pointer; box-shadow: var(--shadow);
+}
+.motion-toggle:hover { border-color: var(--brand-b); }
