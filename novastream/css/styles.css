@@ -200,10 +200,10 @@ main { display: block; }
 }
 .poster:hover { translate: 0 -10px; }
 .poster span { text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
-.p1 { background: linear-gradient(160deg, #7c5cff, #1e1b4b); }
-.p2 { background: linear-gradient(160deg, #22d3ee, #0c4a6e); }
-.p3 { background: linear-gradient(160deg, #ff4d8d, #4c0519); }
-.p4 { background: linear-gradient(160deg, #facc15, #713f12); }
+.p1 { background-image: url("../img/filmes.webp"); }
+.p2 { background-image: url("../img/series.webp"); }
+.p3 { background-image: url("../img/canais.webp"); }
+.p4 { background-image: url("../img/infantil.webp"); }
 .p5 { background: linear-gradient(160deg, #34d399, #064e3b); }
 .p6 { background: linear-gradient(160deg, #a78bfa, #312e81); }
 .p7 { background: linear-gradient(160deg, #fb923c, #7c2d12); }
@@ -518,3 +518,9 @@ body.loaded .letterbox span { height: 0; }
 
 /* Link para a área do cliente, destacado no menu */
 .nav-client { color: var(--brand-b) !important; font-weight: 700; }
+
+/* Cards com foto: a arte já traz o nome da categoria, então o texto fica só para leitores de tela */
+.poster.has-photo { background-size: cover; background-position: center; }
+.poster.has-photo span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
