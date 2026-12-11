@@ -201,7 +201,18 @@ main { display: block; }
 .poster:hover { translate: 0 -10px; }
 .poster span { text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
 .p1 { background-image: url("../img/filmes.webp"); }
-.p2 { background-image: url("../img/series.webp"); }
+.poster-series {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(34, 211, 238, 0.35), transparent 60%),
+    linear-gradient(160deg, #0c4a6e, #0b1020);
+  align-items: flex-end;
+}
+.poster-series::before {
+  content: ""; position: absolute; left: 50%; top: 34%; width: 44%; aspect-ratio: 4 / 3; transform: translate(-50%, -50%);
+  border: 6px solid rgba(255,255,255,0.85); border-radius: 18px; box-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
+}
+.poster-series::after { display: none; }
+.poster-series:hover::after { display: none; }
 .p3 { background-image: url("../img/canais.webp"); }
 .p4 { background-image: url("../img/infantil.webp"); }
 .p5 { background-image: url("../img/lancamentos.webp"); }
@@ -523,4 +534,10 @@ body.loaded .letterbox span { height: 0; }
 .poster.has-photo { background-size: cover; background-position: center; }
 .poster.has-photo span {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.poster-series span {
+  font-family: "Sora", sans-serif; font-weight: 800; font-style: italic;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem); color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.6);
+  padding-bottom: 12px;
 }
