@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -60,9 +61,11 @@
     <section id="hero" class="hero">
       <!-- Atmosfera de sala de cinema (CSS puro, sem vídeo nem imagem gerada) -->
       <div class="cinema-bg" aria-hidden="true">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" aria-hidden="true">
-          <source src="video/hero-mobile.webm" type="video/webm" />
-          <source src="video/hero-mobile.mp4" type="video/mp4" />
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-poster-desktop.jpg" aria-hidden="true">
+          <source src="video/hero-desktop.webm" type="video/webm" media="(min-width: 861px)" />
+          <source src="video/hero-desktop.mp4" type="video/mp4" media="(min-width: 861px)" />
+          <source src="video/hero-mobile.webm" type="video/webm" media="(max-width: 860px)" />
+          <source src="video/hero-mobile.mp4" type="video/mp4" media="(max-width: 860px)" />
         </video>
         <div class="beam"></div>
         <div class="smoke s1"></div>

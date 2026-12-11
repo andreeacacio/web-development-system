@@ -16,14 +16,15 @@
     );
   }
 
-  // Revelar elementos ao rolar
+  // Revelar elementos ao rolar (JS ativo: o CSS só esconde o conteúdo quando html.js estiver presente)
+  document.documentElement.classList.add('js');
   const items = document.querySelectorAll('.reveal');
   items.forEach((el, i) => {
     const siblings = el.parentElement ? [...el.parentElement.children].filter((c) => c.classList.contains('reveal')) : [];
     const idx = siblings.indexOf(el);
     if (idx > 0 && idx < 4) el.classList.add(`reveal-delay-${idx}`);
   });
-  if ('IntersectionObserver' in window) {
+  if (typeof IntersectionObserver !== 'undefined') {
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         if (e.isIntersecting) {
@@ -37,6 +38,14 @@
   } else {
     items.forEach((el) => el.classList.add('is-visible'));
   }
+  // Limite de segurança: o que já estiver na tela aparece mesmo que o observador não dispare
+  setTimeout(() => {
+    items.forEach((el) => {
+      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('is-visible');
+      }
+    });
+  }, 2500);
 
   // Carrossel
   const carousel = document.querySelector('.carousel');
@@ -60,7 +69,8 @@
   }
 
   // Abre o letterbox e libera as animações de entrada
-  requestAnimationFrame(() => setTimeout(() => document.body.classList.add('loaded'), 150));
+  // Usa só setTimeout: requestAnimationFrame para em abas ocultas e deixaria as barras do letterbox fixas
+  setTimeout(() => document.body.classList.add('loaded'), 150);
 
   // Luz que segue o cursor
   document.addEventListener('pointermove', (e) => {
