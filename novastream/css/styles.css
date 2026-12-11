@@ -541,3 +541,7 @@ body.loaded .letterbox span { height: 0; }
   font-size: clamp(1.6rem, 2.6vw, 2.1rem); color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.6);
   padding-bottom: 12px;
 }
+
+/* Vídeo de fundo do hero: só no celular (a versão de desktop ainda não foi gerada) */
+.hero-video { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.42; }
+@media (max-width: 860px) { .hero-video { display: block; } }

@@ -52,6 +52,13 @@
     })
   );
 
+  // Vídeo do hero: respeita quem pede redução de movimento
+  const heroVideo = document.querySelector('.hero-video');
+  if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
+  }
+
   // Abre o letterbox e libera as animações de entrada
   requestAnimationFrame(() => setTimeout(() => document.body.classList.add('loaded'), 150));
 
