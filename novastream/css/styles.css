@@ -175,7 +175,7 @@ main { display: block; }
 }
 .plan:hover { transform: translateY(-6px); border-color: rgba(34, 211, 238, 0.45); }
 .plan h3 { font-size: 1.15rem; color: var(--muted); font-weight: 600; }
-.price { font-family: "Sora", sans-serif; font-size: clamp(1.8rem, 2.2vw, 2.1rem); font-weight: 800; line-height: 1.1; }
+.price { font-family: "Sora", sans-serif; font-size: clamp(1.6rem, 1.9vw, 1.9rem); font-weight: 800; line-height: 1.1; }
 .price small { font-size: 0.95rem; font-weight: 600; color: var(--muted); margin-right: 4px; }
 .plan-note { color: var(--muted); font-size: 0.9rem; }
 .plan ul { list-style: none; display: grid; gap: 10px; flex: 1; margin: 6px 0 10px; }
@@ -194,8 +194,11 @@ main { display: block; }
 }
 .plan-featured .plan-tag { color: #fff; background: linear-gradient(120deg, var(--brand-a), var(--brand-b)); border-color: transparent; }
 .plan-period { color: var(--muted); font-size: 0.92rem; margin-top: -8px; }
-.plan-old { min-height: 1.5em; color: var(--muted); font-size: 0.95rem; }
-.plan-old s { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+.plan-old {
+  min-height: 1.1em; color: var(--muted); font-family: "Sora", sans-serif;
+  font-size: clamp(1.6rem, 1.9vw, 1.9rem); font-weight: 700; line-height: 1.1; white-space: nowrap;
+}
+.plan-old s { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: #ff4d6d; }
 .plan-save {
   align-self: flex-start; padding: 6px 12px; border-radius: 999px;
   font-size: 0.85rem; font-weight: 800; color: #052e26; background: #34d399;
