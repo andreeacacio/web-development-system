@@ -73,17 +73,8 @@
       const on = document.documentElement.classList.toggle('force-motion');
       toggle.setAttribute('aria-pressed', String(on));
       toggle.textContent = on ? '❚❚ Pausar animações' : '▶ Ativar animações';
-      const v = document.querySelector('.hero-video');
-      if (v) { if (on) v.play().catch(() => {}); else v.pause(); }
     });
     document.body.appendChild(toggle);
-  }
-
-  // Vídeo do hero: respeita quem pede redução de movimento
-  const heroVideo = document.querySelector('.hero-video');
-  if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    heroVideo.removeAttribute('autoplay');
-    heroVideo.pause();
   }
 
   // Abre o letterbox e libera as animações de entrada

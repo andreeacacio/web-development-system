@@ -59,17 +59,11 @@
   <main>
     <!-- HERO -->
     <section id="hero" class="hero">
-      <!-- Atmosfera de sala de cinema (CSS puro, sem vídeo nem imagem gerada) -->
+      <!-- Mosaico inclinado de capas: as imagens vêm das classes .p1 a .p7 em css/styles.css (troque a URL ali) -->
       <div class="cinema-bg" aria-hidden="true">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/hero-poster-desktop.jpg" aria-hidden="true">
-          <source src="video/hero-desktop.webm" type="video/webm" media="(min-width: 861px)" />
-          <source src="video/hero-desktop.mp4" type="video/mp4" media="(min-width: 861px)" />
-          <source src="video/hero-mobile.webm" type="video/webm" media="(max-width: 860px)" />
-          <source src="video/hero-mobile.mp4" type="video/mp4" media="(max-width: 860px)" />
-        </video>
-        <div class="beam"></div>
-        <div class="smoke s1"></div>
-        <div class="smoke s2"></div>
+        <div class="mosaic">
+          <div class="mosaic-grid"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i><i class="p6"></i><i class="p7"></i><i class="p2"></i><i class="p5"></i><i class="p1"></i><i class="p3"></i><i class="p6"></i><i class="p4"></i><i class="p7"></i><i class="p1"></i><i class="p5"></i><i class="p2"></i><i class="p4"></i><i class="p6"></i><i class="p3"></i><i class="p7"></i><i class="p1"></i><i class="p2"></i><i class="p5"></i></div>
+        </div>
       </div>
       <span class="eyebrow reveal">Entretenimento do seu jeito</span>
       <h1>
@@ -77,14 +71,14 @@
         <span class="w" style="--i:1">filmes</span>
         <span class="w" style="--i:2">e</span>
         <span class="w" style="--i:3">séries</span><br />
-        <span class="gradient-text w" style="--i:4">sem antena. Sem complicação.</span>
+        <span class="gradient-text w" style="--i:4">sem antena, sem complicações.</span>
       </h1>
       <p class="lead reveal">
         Seu próximo filme, sua série favorita e o entretenimento da família.
-        A partir de <strong>R&nbsp;24,90</strong>.
+        A partir de <strong>R$&nbsp;32,90/mês</strong>.
       </p>
       <div class="actions reveal">
-        <a class="btn btn-primary" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="hero-teste-gratis">Teste grátis</a>
+        <a class="btn btn-primary" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="hero-teste-agora">Teste Agora - 4 Horas</a>
         <a class="text-link" href="#beneficios">Conhecer benefícios <span aria-hidden="true">↓</span></a>
       </div>
       <ul class="badges reveal">
@@ -129,7 +123,7 @@
         <li class="step reveal">
           <span class="step-num">01</span>
           <h3>Escolha seu plano</h3>
-          <p>Do teste grátis de 4 horas ao acesso de 120 dias. Você decide o período.</p>
+          <p>Comece pelo Teste Agora de 4 horas ou escolha o período que cabe no seu bolso, até o plano anual.</p>
         </li>
         <li class="step reveal">
           <span class="step-num">02</span>
@@ -247,57 +241,73 @@
         <p>Cada plano é um pagamento único pelo período escolhido. Sem cobrança automática.</p>
       </header>
 
+      <!-- Preços: edite aqui. "De" = referência de 3×, 6× e 12× o mensal (confirmar antes de publicar). -->
       <div class="plans">
         <article class="plan reveal">
-          <h3>Teste grátis</h3>
-          <div class="price"><span>4 horas</span></div>
-          <p class="plan-note">Grátis para testar o serviço</p>
+          <span class="plan-tag">Básico</span>
+          <h3>Plano Mensal</h3>
+          <p class="plan-period">30 dias</p>
+          <p class="plan-old" aria-hidden="true">&nbsp;</p>
+          <p class="price"><small>Por</small> R$&nbsp;32,90<small>/mês</small></p>
+          <span class="plan-save">Sem fidelidade</span>
+          <p class="plan-sub">Acesso por 30 dias, sem cobrança automática.</p>
           <ul>
             <li>Acesso pela internet</li>
             <li>Dispositivos compatíveis</li>
             <li>Sem renovação automática</li>
           </ul>
-          <a class="btn btn-ghost btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-teste-gratis">Testar agora</a>
-        </article>
-
-        <article class="plan reveal">
-          <h3>30 dias</h3>
-          <div class="price"><small>R$</small>24,90</div>
-          <p class="plan-note">≈ R$ 0,83 por dia</p>
-          <ul>
-            <li>Acesso pela internet</li>
-            <li>Dispositivos compatíveis</li>
-            <li>Sem renovação automática</li>
-          </ul>
-          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-30-dias">Testar agora</a>
+          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-mensal">Assinar Agora</a>
         </article>
 
         <article class="plan plan-featured reveal">
-          <span class="badge">Mais escolhido</span>
-          <h3>90 dias</h3>
-          <div class="price"><small>R$</small>64,90</div>
-          <p class="plan-note">≈ R$ 0,72 por dia</p>
+          <span class="plan-tag">Mais popular</span>
+          <h3>Plano Trimestral</h3>
+          <p class="plan-period">3 meses / 90 dias</p>
+          <p class="plan-old">De <s>R$&nbsp;98,70</s></p>
+          <p class="price"><small>Por</small> R$&nbsp;83,70</p>
+          <span class="plan-save">Economize R$&nbsp;15,00</span>
+          <p class="plan-sub">Sai por apenas R$&nbsp;27,90/mês — Oferta Imperdível</p>
           <ul>
             <li>Acesso pela internet</li>
             <li>Dispositivos compatíveis</li>
             <li>Sem renovação automática</li>
           </ul>
-          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-90-dias">Testar agora</a>
+          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-trimestral">Quero Este Plano</a>
         </article>
 
         <article class="plan reveal">
-          <h3>120 dias</h3>
-          <div class="price"><small>R$</small>119,90</div>
-          <p class="plan-note">≈ R$ 1,00 por dia</p>
+          <span class="plan-tag">Econômico</span>
+          <h3>Plano Semestral</h3>
+          <p class="plan-period">6 meses / 180 dias</p>
+          <p class="plan-old">De <s>R$&nbsp;197,40</s></p>
+          <p class="price"><small>Por</small> R$&nbsp;155,40</p>
+          <span class="plan-save">Economize R$&nbsp;42,00</span>
+          <p class="plan-sub">Sai por apenas R$&nbsp;25,90/mês</p>
           <ul>
             <li>Acesso pela internet</li>
             <li>Dispositivos compatíveis</li>
             <li>Sem renovação automática</li>
           </ul>
-          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-120-dias">Testar agora</a>
+          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-semestral">Assinar Agora</a>
+        </article>
+
+        <article class="plan reveal">
+          <span class="plan-tag">Super econômico</span>
+          <h3>Plano Anual</h3>
+          <p class="plan-period">1 Ano / Anual</p>
+          <p class="plan-old">De <s>R$&nbsp;394,80</s></p>
+          <p class="price"><small>Por</small> R$&nbsp;274,80</p>
+          <span class="plan-save">Economize R$&nbsp;120,00</span>
+          <p class="plan-sub">Sai por apenas R$&nbsp;22,90/mês — Melhor Custo-Benefício</p>
+          <ul>
+            <li>Acesso pela internet</li>
+            <li>Dispositivos compatíveis</li>
+            <li>Sem renovação automática</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-anual">Assinar Agora</a>
         </article>
       </div>
-      <p class="plan-help reveal">Não sabe qual escolher? Comece pelo teste grátis de 4 horas e veja se o serviço funciona no seu aparelho.</p>
+      <p class="plan-help reveal">Não sabe qual escolher? Faça o Teste Agora - 4 Horas e veja se o serviço funciona no seu aparelho.</p>
     </section>
 
     <!-- FAQ -->
