@@ -143,7 +143,7 @@ main { display: block; }
   transition: border-color 0.2s, background 0.2s;
 }
 .icon-btn:hover { border-color: var(--brand-b); background: rgba(34, 211, 238, 0.1); }
-.carousel { overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 10px 4px 24px; }
+.carousel { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px 4px 24px; }
 .carousel::-webkit-scrollbar { display: none; }
 .track { display: flex; gap: 20px; width: max-content; }
 .poster {
@@ -194,10 +194,7 @@ main { display: block; }
 }
 .plan-featured .plan-tag { color: #fff; background: linear-gradient(120deg, var(--brand-a), var(--brand-b)); border-color: transparent; }
 .plan-period { color: var(--muted); font-size: 0.92rem; margin-top: -8px; }
-.plan-old {
-  min-height: 1.2em; color: var(--muted); font-family: "Sora", sans-serif;
-  font-size: clamp(1.35rem, 1.8vw, 1.6rem); font-weight: 400; line-height: 1.2; white-space: nowrap;
-}
+.plan-old { min-height: 1.5em; color: var(--muted); font-size: 0.95rem; }
 .plan-old s { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
 .plan-save {
   align-self: flex-start; padding: 6px 12px; border-radius: 999px;
@@ -423,12 +420,7 @@ body.loaded .letterbox span { height: 0; }
 
 /* Planos: auxiliares */
 .plan-note { font-weight: 500; }
-.plan-test {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px 28px;
-  margin-top: 36px; padding: 22px 28px; border-radius: 18px;
-  background: var(--surface); border: 1px solid var(--border);
-}
-.plan-test p { color: var(--muted); font-size: 0.97rem; max-width: 560px; }
+.plan-help { text-align: center; color: var(--muted); margin-top: 36px; font-size: 0.97rem; }
 
 /* Rodapé completo */
 .site-footer { text-align: left; padding: 56px clamp(20px, 5vw, 64px) 28px; border-top: 1px solid var(--border); }

@@ -47,15 +47,18 @@
     });
   }, 2500);
 
-  // Carrossel: rolagem por scrollLeft (funciona em todos os navegadores, inclusive iOS mais antigo)
+  // Carrossel
   const carousel = document.querySelector('.carousel');
-  const move = (dir) => { carousel.scrollLeft += dir * carousel.clientWidth * 0.8; };
+  const step = () => carousel.clientWidth * 0.8;
   carousel.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); carousel.scrollBy({ left: step(), behavior: 'smooth' }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); carousel.scrollBy({ left: -step(), behavior: 'smooth' }); }
   });
   document.querySelectorAll('.carousel-controls [data-dir]').forEach((btn) =>
-    btn.addEventListener('click', () => move(Number(btn.dataset.dir)))
+    btn.addEventListener('click', () => {
+      const dir = Number(btn.dataset.dir);
+      carousel.scrollBy({ left: dir * (carousel.clientWidth * 0.8), behavior: 'smooth' });
+    })
   );
 
   // Quem tem "reduzir movimento" ligado no sistema vê a página parada; este botão liga as animações

@@ -161,7 +161,7 @@ main { display: block; }
   transition: border-color 0.2s, background 0.2s;
 }
 .icon-btn:hover { border-color: var(--brand-b); background: rgba(34, 211, 238, 0.1); }
-.carousel { overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 10px 4px 24px; }
+.carousel { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px 4px 24px; }
 .carousel::-webkit-scrollbar { display: none; }
 .track { display: flex; gap: 20px; width: max-content; }
 .poster {
@@ -212,10 +212,7 @@ main { display: block; }
 }
 .plan-featured .plan-tag { color: #fff; background: linear-gradient(120deg, var(--brand-a), var(--brand-b)); border-color: transparent; }
 .plan-period { color: var(--muted); font-size: 0.92rem; margin-top: -8px; }
-.plan-old {
-  min-height: 1.2em; color: var(--muted); font-family: "Sora", sans-serif;
-  font-size: clamp(1.35rem, 1.8vw, 1.6rem); font-weight: 400; line-height: 1.2; white-space: nowrap;
-}
+.plan-old { min-height: 1.5em; color: var(--muted); font-size: 0.95rem; }
 .plan-old s { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
 .plan-save {
   align-self: flex-start; padding: 6px 12px; border-radius: 999px;
@@ -441,12 +438,7 @@ body.loaded .letterbox span { height: 0; }
 
 /* Planos: auxiliares */
 .plan-note { font-weight: 500; }
-.plan-test {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px 28px;
-  margin-top: 36px; padding: 22px 28px; border-radius: 18px;
-  background: var(--surface); border: 1px solid var(--border);
-}
-.plan-test p { color: var(--muted); font-size: 0.97rem; max-width: 560px; }
+.plan-help { text-align: center; color: var(--muted); margin-top: 36px; font-size: 0.97rem; }
 
 /* Rodapé completo */
 .site-footer { text-align: left; padding: 56px clamp(20px, 5vw, 64px) 28px; border-top: 1px solid var(--border); }
@@ -581,7 +573,7 @@ body.loaded .letterbox span { height: 0; }
         A partir de <strong>R$&nbsp;32,90/mês</strong>.
       </p>
       <div class="actions reveal">
-        <a class="btn btn-primary" href="#planos" data-track="hero-ver-planos">Ver planos</a>
+        <a class="btn btn-primary" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="hero-teste-agora">Teste Agora - 4 Horas</a>
         <a class="text-link" href="#beneficios">Conhecer benefícios <span aria-hidden="true">↓</span></a>
       </div>
       <ul class="badges reveal">
@@ -810,10 +802,7 @@ body.loaded .letterbox span { height: 0; }
           <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-anual">Assinar Agora</a>
         </article>
       </div>
-      <div class="plan-test reveal">
-        <p>Não sabe qual escolher? Faça o teste de 4 horas e veja se o serviço funciona no seu aparelho.</p>
-        <a class="btn btn-ghost" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-teste-agora">Teste Agora - 4 Horas</a>
-      </div>
+      <p class="plan-help reveal">Não sabe qual escolher? Faça o Teste Agora - 4 Horas e veja se o serviço funciona no seu aparelho.</p>
     </section>
 
     <!-- FAQ -->
@@ -929,15 +918,18 @@ body.loaded .letterbox span { height: 0; }
     });
   }, 2500);
 
-  // Carrossel: rolagem por scrollLeft (funciona em todos os navegadores, inclusive iOS mais antigo)
+  // Carrossel
   const carousel = document.querySelector('.carousel');
-  const move = (dir) => { carousel.scrollLeft += dir * carousel.clientWidth * 0.8; };
+  const step = () => carousel.clientWidth * 0.8;
   carousel.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); carousel.scrollBy({ left: step(), behavior: 'smooth' }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); carousel.scrollBy({ left: -step(), behavior: 'smooth' }); }
   });
   document.querySelectorAll('.carousel-controls [data-dir]').forEach((btn) =>
-    btn.addEventListener('click', () => move(Number(btn.dataset.dir)))
+    btn.addEventListener('click', () => {
+      const dir = Number(btn.dataset.dir);
+      carousel.scrollBy({ left: dir * (carousel.clientWidth * 0.8), behavior: 'smooth' });
+    })
   );
 
   // Quem tem "reduzir movimento" ligado no sistema vê a página parada; este botão liga as animações
