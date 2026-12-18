@@ -194,7 +194,10 @@ main { display: block; }
 }
 .plan-featured .plan-tag { color: #fff; background: linear-gradient(120deg, var(--brand-a), var(--brand-b)); border-color: transparent; }
 .plan-period { color: var(--muted); font-size: 0.92rem; margin-top: -8px; }
-.plan-old { min-height: 1.5em; color: var(--muted); font-size: 0.95rem; }
+.plan-old {
+  min-height: 1.2em; color: var(--muted); font-family: "Sora", sans-serif;
+  font-size: clamp(1.35rem, 1.8vw, 1.6rem); font-weight: 400; line-height: 1.2; white-space: nowrap;
+}
 .plan-old s { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
 .plan-save {
   align-self: flex-start; padding: 6px 12px; border-radius: 999px;
