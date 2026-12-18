@@ -420,7 +420,12 @@ body.loaded .letterbox span { height: 0; }
 
 /* Planos: auxiliares */
 .plan-note { font-weight: 500; }
-.plan-help { text-align: center; color: var(--muted); margin-top: 36px; font-size: 0.97rem; }
+.plan-test {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px 28px;
+  margin-top: 36px; padding: 22px 28px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.plan-test p { color: var(--muted); font-size: 0.97rem; max-width: 560px; }
 
 /* Rodapé completo */
 .site-footer { text-align: left; padding: 56px clamp(20px, 5vw, 64px) 28px; border-top: 1px solid var(--border); }

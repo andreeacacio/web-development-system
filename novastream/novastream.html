@@ -438,7 +438,12 @@ body.loaded .letterbox span { height: 0; }
 
 /* Planos: auxiliares */
 .plan-note { font-weight: 500; }
-.plan-help { text-align: center; color: var(--muted); margin-top: 36px; font-size: 0.97rem; }
+.plan-test {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px 28px;
+  margin-top: 36px; padding: 22px 28px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.plan-test p { color: var(--muted); font-size: 0.97rem; max-width: 560px; }
 
 /* Rodapé completo */
 .site-footer { text-align: left; padding: 56px clamp(20px, 5vw, 64px) 28px; border-top: 1px solid var(--border); }
@@ -802,7 +807,10 @@ body.loaded .letterbox span { height: 0; }
           <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-anual">Assinar Agora</a>
         </article>
       </div>
-      <p class="plan-help reveal">Não sabe qual escolher? Faça o Teste Agora - 4 Horas e veja se o serviço funciona no seu aparelho.</p>
+      <div class="plan-test reveal">
+        <p>Não sabe qual escolher? Faça o teste de 4 horas e veja se o serviço funciona no seu aparelho.</p>
+        <a class="btn btn-ghost" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-teste-agora">Teste Agora - 4 Horas</a>
+      </div>
     </section>
 
     <!-- FAQ -->
