@@ -143,7 +143,7 @@ main { display: block; }
   transition: border-color 0.2s, background 0.2s;
 }
 .icon-btn:hover { border-color: var(--brand-b); background: rgba(34, 211, 238, 0.1); }
-.carousel { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px 4px 24px; }
+.carousel { overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 10px 4px 24px; }
 .carousel::-webkit-scrollbar { display: none; }
 .track { display: flex; gap: 20px; width: max-content; }
 .poster {

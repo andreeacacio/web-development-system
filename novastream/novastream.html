@@ -161,7 +161,7 @@ main { display: block; }
   transition: border-color 0.2s, background 0.2s;
 }
 .icon-btn:hover { border-color: var(--brand-b); background: rgba(34, 211, 238, 0.1); }
-.carousel { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px 4px 24px; }
+.carousel { overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 10px 4px 24px; }
 .carousel::-webkit-scrollbar { display: none; }
 .track { display: flex; gap: 20px; width: max-content; }
 .poster {
@@ -918,18 +918,15 @@ body.loaded .letterbox span { height: 0; }
     });
   }, 2500);
 
-  // Carrossel
+  // Carrossel: rolagem por scrollLeft (funciona em todos os navegadores, inclusive iOS mais antigo)
   const carousel = document.querySelector('.carousel');
-  const step = () => carousel.clientWidth * 0.8;
+  const move = (dir) => { carousel.scrollLeft += dir * carousel.clientWidth * 0.8; };
   carousel.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); carousel.scrollBy({ left: step(), behavior: 'smooth' }); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); carousel.scrollBy({ left: -step(), behavior: 'smooth' }); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
   });
   document.querySelectorAll('.carousel-controls [data-dir]').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const dir = Number(btn.dataset.dir);
-      carousel.scrollBy({ left: dir * (carousel.clientWidth * 0.8), behavior: 'smooth' });
-    })
+    btn.addEventListener('click', () => move(Number(btn.dataset.dir)))
   );
 
   // Quem tem "reduzir movimento" ligado no sistema vê a página parada; este botão liga as animações
