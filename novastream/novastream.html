@@ -772,7 +772,7 @@ body.loaded .letterbox span { height: 0; }
             <li>Dispositivos compatíveis</li>
             <li>Sem renovação automática</li>
           </ul>
-          <a class="btn btn-ghost btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-teste-agora">Teste Agora - 4 Horas</a>
+          <a class="btn btn-ghost btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-teste-agora" data-wa-text="Olá! Quero fazer o Teste Agora de 4 horas da NovaStream.">Teste Agora - 4 Horas</a>
         </article>
         <article class="plan reveal">
           <span class="plan-tag">Básico</span>
@@ -787,7 +787,7 @@ body.loaded .letterbox span { height: 0; }
             <li>Dispositivos compatíveis</li>
             <li>Sem renovação automática</li>
           </ul>
-          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-mensal">Assinar Agora</a>
+          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-mensal" data-wa-text="Olá! Quero assinar o Plano Mensal (30 dias) da NovaStream por R$ 32,90.">Assinar Agora</a>
         </article>
 
         <article class="plan plan-featured reveal">
@@ -803,7 +803,7 @@ body.loaded .letterbox span { height: 0; }
             <li>Dispositivos compatíveis</li>
             <li>Sem renovação automática</li>
           </ul>
-          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-trimestral">Quero Este Plano</a>
+          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-trimestral" data-wa-text="Olá! Quero assinar o Plano Trimestral (3 meses) da NovaStream por R$ 83,70.">Quero Este Plano</a>
         </article>
 
         <article class="plan reveal">
@@ -819,7 +819,7 @@ body.loaded .letterbox span { height: 0; }
             <li>Dispositivos compatíveis</li>
             <li>Sem renovação automática</li>
           </ul>
-          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-semestral">Assinar Agora</a>
+          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-semestral" data-wa-text="Olá! Quero assinar o Plano Semestral (6 meses) da NovaStream por R$ 155,40.">Assinar Agora</a>
         </article>
 
         <article class="plan reveal">
@@ -835,7 +835,7 @@ body.loaded .letterbox span { height: 0; }
             <li>Dispositivos compatíveis</li>
             <li>Sem renovação automática</li>
           </ul>
-          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-anual">Assinar Agora</a>
+          <a class="btn btn-primary btn-block" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="plano-anual" data-wa-text="Olá! Quero assinar o Plano Anual (1 ano) da NovaStream por R$ 274,80.">Assinar Agora</a>
         </article>
       </div>
 
@@ -879,7 +879,7 @@ body.loaded .letterbox span { height: 0; }
     <section class="cta reveal">
       <h2>Seu entretenimento começa aqui.</h2>
       <p>Fale com a gente e comece pelo teste grátis de 4 horas.</p>
-      <a class="btn btn-primary" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="cta-final-teste-gratis">Quero testar grátis</a>
+      <a class="btn btn-primary" href="https://wa.me/message/ADE2GWCPCULID1" target="_blank" rel="noopener noreferrer" data-track="cta-final-teste-gratis" data-wa-text="Olá! Quero fazer o Teste Agora de 4 horas da NovaStream.">Quero testar grátis</a>
     </section>
   </main>
 
@@ -1026,6 +1026,15 @@ body.loaded .letterbox span { height: 0; }
       window.dataLayer.push({ event: 'cta_click', cta: el.dataset.track });
     })
   );
+
+  // Mensagens do WhatsApp por plano: preencha WA_NUMBER com o número da empresa (DDI + DDD + número, só dígitos).
+  // Enquanto estiver vazio, os botões usam o link original.
+  const WA_NUMBER = '5587991126759';
+  if (WA_NUMBER) {
+    document.querySelectorAll('[data-wa-text]').forEach((a) => {
+      a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(a.dataset.waText)}`;
+    });
+  }
 
   // Fecha outros FAQs ao abrir um
   const faqs = document.querySelectorAll('.faq details');

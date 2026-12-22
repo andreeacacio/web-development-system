@@ -120,6 +120,15 @@
     })
   );
 
+  // Mensagens do WhatsApp por plano: preencha WA_NUMBER com o número da empresa (DDI + DDD + número, só dígitos).
+  // Enquanto estiver vazio, os botões usam o link original.
+  const WA_NUMBER = '5587991126759';
+  if (WA_NUMBER) {
+    document.querySelectorAll('[data-wa-text]').forEach((a) => {
+      a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(a.dataset.waText)}`;
+    });
+  }
+
   // Fecha outros FAQs ao abrir um
   const faqs = document.querySelectorAll('.faq details');
   faqs.forEach((d) =>
