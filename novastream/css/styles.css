@@ -462,6 +462,8 @@ body.loaded .letterbox span { height: 0; }
 }
 
 .logo-text { white-space: nowrap; }
+.logo-img { height: 46px; width: auto; }
+.logo-img-footer { height: 40px; }
 
 /* ---------- Hero: mosaico inclinado de capas com véu escuro ---------- */
 .hero > *:not(.cinema-bg) { position: relative; z-index: 1; }
@@ -492,8 +494,22 @@ body.loaded .letterbox span { height: 0; }
   .mosaic-grid i { border-radius: 10px; }
 }
 
+/* Fundo estático com foto da família (sem animação), das seções de baixo até o rodapé */
+.photo-bg { position: relative; isolation: isolate; }
+.photo-bg::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url("../img/familia-tv.webp") center / cover no-repeat;
+}
+.photo-bg::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 8, 18, 0.9) 0%, rgba(7, 8, 18, 0.72) 45%, rgba(7, 8, 18, 0.92) 100%);
+}
+
 /* Link para a área do cliente, destacado no menu */
 .nav-client { color: var(--brand-b) !important; font-weight: 700; }
+.support-card { display: block; color: inherit; }
+.support-card:hover h3 { color: var(--brand-b); }
+.support-logo { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; margin-bottom: 12px; }
 
 /* Cards com foto: a arte já traz o nome da categoria, então o texto fica só para leitores de tela */
 .p2 { background-image: url("../img/series.webp"); }

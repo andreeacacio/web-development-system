@@ -120,6 +120,12 @@
     })
   );
 
+  // Grupos de suporte: cada card leva ao link do grupo preenchido em data-group-link
+  document.querySelectorAll('[data-group-link]').forEach((a) => {
+    const url = a.dataset.groupLink;
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  });
+
   // Mensagens do WhatsApp por plano: preencha WA_NUMBER com o número da empresa (DDI + DDD + número, só dígitos).
   // Enquanto estiver vazio, os botões usam o link original.
   const WA_NUMBER = '5587991126759';
